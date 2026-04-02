@@ -79,12 +79,12 @@ impl DataFrame {
                         }
                     }
                 }
-                cols_t.extend(buffers.into_iter().zip(names_out).map(|(buf, name)| {
+                for (buf, name) in buffers.into_iter().zip(names_out) {
                     // SAFETY: we are casting back to the supertype
-                    let mut s = unsafe { buf.into_series().cast_unchecked(dtype).unwrap() };
+                    let mut s = unsafe { buf.into_series()?.cast_unchecked(dtype).unwrap() };
                     s.rename(name.clone());
-                    s.into()
-                }));
+                    cols_t.push(s.into());
+                }
             },
         };
 

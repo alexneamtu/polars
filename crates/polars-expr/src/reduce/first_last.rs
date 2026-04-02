@@ -489,7 +489,7 @@ impl<P: Policy + 'static> GroupedReduction for GenericFirstLastGroupedReduction<
             unsafe { buf.add_unchecked_owned_physical(&v.to_physical()) };
         }
         // SAFETY: dtype is valid for series.
-        unsafe { buf.into_series().from_physical_unchecked(&self.in_dtype) }
+        unsafe { buf.into_series()?.from_physical_unchecked(&self.in_dtype) }
     }
 
     fn as_any(&self) -> &dyn Any {
